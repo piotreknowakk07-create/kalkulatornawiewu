@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wentylacja – odbiór</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--card:#faf9f8;--tx:#1d2422;--mu:#5e6663;--ln:#d9d8d2;--fld:#ffffff;--gold:#9a7d50;--ink:#1d2422;--inkx:#faf9f8;--ok:#3f6b4f;--warn:#9a7d50;--bad:#a3382b}
+@media (prefers-color-scheme:dark){:root{--bg:#151c1b;--card:#1e2625;--tx:#f2f1ec;--mu:#a3aba7;--ln:#2f3836;--fld:#151c1b;--gold:#c4a776;--ink:#f2f1ec;--inkx:#151c1b;--ok:#7fb592;--warn:#c4a776;--bad:#e0867b}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,Manrope,system-ui,-apple-system,sans-serif;padding:0 20px 48px;max-width:720px;margin:auto}
+.hd{padding:28px 0 18px;border-bottom:1px solid var(--ln);margin-bottom:18px}
+.brand{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.hd h1{font:600 28px/1.15 Poppins,Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.hd h1 span{display:block;font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--mu);margin-top:6px;letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:4px;padding:18px;margin-bottom:16px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin:0 0 6px;font-weight:600}
+label{display:block;font-size:12px;font-weight:500;color:var(--mu);margin:14px 0 6px}
+input,select,textarea{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--ln);border-radius:4px;background:var(--fld);color:var(--tx);outline:none}
+input:focus,select:focus{border-color:var(--ink)}
+input::placeholder{color:var(--mu);opacity:.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}.stack{grid-template-columns:1fr}}
+button{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;min-height:48px;padding:0 26px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--inkx);cursor:pointer;width:auto}
+button:active{opacity:.85}
+button.sec{background:transparent;color:var(--ink)}
+button.big{flex:1 1 200px}
+.top{display:flex;gap:10px;margin:4px 0 16px;flex-wrap:wrap}
+.res{margin-top:20px;padding:16px 0 0;border-top:1px solid var(--ln)}
+.res .st{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.res .vl{display:block;font:600 34px/1.15 Poppins,Inter,system-ui,sans-serif;margin-top:4px}
+.res .vl i{font:400 15px Inter,system-ui,sans-serif;color:var(--mu);font-style:normal}
+.res .rq{display:block;font-size:14px;color:var(--mu);margin-top:2px}
+.res.ok .st{color:var(--ok)}
+.res.warn .st{color:var(--warn)}
+.res.bad .st{color:var(--bad)}
+.res.bad .vl{color:var(--bad)}
+.res small{display:block;font-size:14px;color:var(--tx);margin-top:12px;line-height:1.45}
+.res .det{color:var(--mu)}
+.res details{margin:14px 0 0}
+.res summary{color:var(--ink);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);display:inline-block;padding-bottom:3px}
+.res summary::before{content:""!important}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;line-height:1.4}
+.chk input{width:20px;height:20px;min-height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+details{margin-bottom:12px}
+summary{cursor:pointer;color:var(--mu);font-size:13px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--gold);font-weight:600}
+details[open]>summary::before{content:"– "}
+.note{font-size:13px;color:var(--mu);line-height:1.5}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--ln);border-radius:4px;padding:16px;font:13px/1.5 Inter,system-ui,sans-serif}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--ln);border-radius:4px;background:var(--fld);color:var(--tx);font:400 16px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer}
+.dd-btn:focus-visible,.dd.open .dd-btn{border-color:var(--ink);outline:none}
+.dd-btn:disabled{opacity:.5;cursor:default}
+.dd-btn::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--mu);border-bottom:1.5px solid var(--mu);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.dd.open .dd-btn::after{transform:translateY(2px) rotate(-135deg)}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;max-height:min(320px,55vh);overflow:auto;background:var(--card);border:1px solid var(--ink);border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.16);padding:4px 0}
+.dd-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-size:15px;line-height:1.35;cursor:pointer}
+.dd-opt:hover,.dd-opt.hl{background:var(--bg)}
+.dd-opt.sel{font-weight:600}
+.dd-opt.sel::after{content:"";flex:none;width:5px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-2px)}
+.dd-opt.off{opacity:.4;cursor:default}
+.room-del{margin-top:18px}
+.room-del button{min-height:40px;padding:0 18px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="brand">Nowe Metry · Odbiory</div><h1>Kalkulator wentylacji<span>Odbiór techniczny lokalu: sprawdzenie wywiewu z odczytu anemometru</span></h1></header>
+
+<div class="card">
+  <h2>Dane lokalu</h2>
+  <div class="row">
+    <div><label>Adres / lokal</label><input id="adres" placeholder="np. Łódź, ul. X, m. 12"></div>
+    <div><label>Temp. zewnętrzna °C</label><input id="tzew" type="number" step="0.5" inputmode="decimal"></div>
+  </div>
+  <label>System wentylacji</label>
+  <select id="sys" autocomplete="off" onchange="calcAll()"><option value="g">grawitacyjna</option><option value="h">hybrydowa</option><option value="m">mechaniczna wywiewna</option><option value="r">rekuperacja (nawiewno-wywiewna)</option></select>
+  <div class="chk" id="nwgbox"><input type="checkbox" id="nwg" checked autocomplete="off" onchange="calcAll()"><span>Nawiew w mieszkaniu: nawiewniki w oknach pokoi / salonu (lub okna rozszczelnione)</span></div>
+  <details style="margin-top:12px"><summary>Co zażądać od dewelopera i jak traktować pomiar</summary>
+    <div class="note">Dokumenty: (1) projekt instalacji wentylacyjnej z zestawieniem projektowanych przepływów, (2) protokół pomiarów i regulacji wentylacji, (3) dokumentacja powykonawcza, jeśli wprowadzano zmiany. Nie odbieraj instalacji wyłącznie na podstawie stwierdzenia, że kratki są drożne.<br><br>
+    Najdokładniej mierzy przepływomierz z kapturem (balometr), kratka po kratce. Anemometr z wiatraczkiem daje wynik orientacyjny. Kartka papieru lub dym potwierdzają tylko, że jest ciąg i w którą stronę, a nie wydajność. Niepewność pomiaru to nie to samo co dopuszczalne odchylenie od projektu: tolerancję odbiorową ustal wg dokumentacji i warunków odbioru.</div>
+  </details>
+  <div class="note" id="tnote" style="margin-top:6px" hidden>Temp. zewn. 12°C lub więcej: to granica warunków obliczeniowych dla wentylacji grawitacyjnej (norma przyjmuje +12°C). Ciąg jest słabszy, pomiar mało wiarygodny.</div>
+</div>
+
+<div id="rooms"></div>
+<div id="bilans" class="card" hidden></div>
+<div class="top">
+  <button class="sec big" onclick="addRoom()">+ Dodaj pomieszczenie</button>
+  <button class="big" onclick="makeReport()">Podsumowanie do protokołu</button>
+</div>
+<pre id="report" hidden></pre>
+<button class="sec" id="copy" hidden onclick="navigator.clipboard.writeText(document.getElementById('report').textContent);this.textContent='Skopiowano'">Kopiuj</button>
+
+<details>
+  <summary>Wymagane strumienie, źródła i ustawienia (edytowalne)</summary>
+  <div class="card">
+    <p class="note"><b>Skąd te liczby.</b> Nowe warunki techniczne (Dz.U. 2026 poz. 1579, od 1.12.2026) odsyłają według zestawienia do PN-EN 16798-1 z załącznikiem krajowym (tabele NA.11 i NA.12). Wartości poniżej (kategoria II: kuchnia i łazienka 14 l/s, WC i inne pomieszczenie pomocnicze 10 l/s, mieszkanie z jednym pomieszczeniem głównym 10 l/s na każde z nich; mnożniki kategorii I 1,4, II 1,0, III 0,7) wziąłem z tego zestawienia. <b>Nie sprawdziłem ich w tekście:</b> rozporządzenia 2026 nie dało się odczytać, a PN-EN 16798-1 jest płatna. Są to wartości projektowe, nie jedna sztywna tabela minimów. Jeśli masz projekt, wpisz z niego przepływy w polu „Mam wymaganą wartość z projektu" przy pomieszczeniu (ma pierwszeństwo). Jeśli projektu nie masz, narzędzie liczy ze zwykłego standardu (kategoria II) i tak zapisuje to w podsumowaniu. Wszystkie liczby tu możesz zmienić.<br><br>
+    <b>Co sprawdziłem w tekście WT 2022 (Dz.U. 2022 poz. 1225, z api.sejm.gov.pl):</b> §79 ust. 1: otwory w dolnej części drzwi do łazienki i WC o łącznym przekroju min. 0,022 m² (220 cm²); w nowych WT jest to według zestawienia §74, treści nie sprawdzałem. §150 ust. 2: przepływ z pokoi do kuchni i pomieszczeń sanitarnych. §150 ust. 9: zakaz mechanicznej wentylacji wyciągowej w pomieszczeniu z urządzeniem gazowym pobierającym stamtąd powietrze i z grawitacyjnym odprowadzeniem spalin. §172 ust. 3 i 4: kubatura min. 8 m³ (6,5 m³ przy zamkniętej komorze spalania) i wysokość min. 2,2 m. §93 ust. 2–4: kuchnia bez okna i aneks w mieszkaniu jednopokojowym. Numeracja w nowych WT może być inna.</p>
+    <label>Pokoje główne w mieszkaniu</label>
+    <select id="pokoje" autocomplete="off" onchange="calcAll()"><option value="2">2 i więcej</option><option value="1">1 (jedno pomieszczenie główne)</option></select>
+    <label>Standard powietrza (kategoria z projektu). Jeśli projektu nie masz, zostaw II.</label>
+    <select id="kat" autocomplete="off" onchange="calcAll()"><option value="II">II: zwykły standard (×1,0)</option><option value="I">I: wyższy standard (×1,4)</option><option value="III">III: niższy standard (×0,7)</option></select>
+    <div id="norms"></div>
+    <label>Próg „blisko wymaganego" (% wymaganego). To tylko wskazówka na ekranie, a nie tolerancja odbiorowa.</label>
+    <input id="prog" type="number" value="80">
+  </div>
+</details>
+
+<script>
+// Nowe WT od 1.12.2026 odsyłają do PN-EN 16798-1 (wartości projektowe wywiewu, l/s). Poniższe liczby pochodzą z zestawienia, nie z odczytanego tekstu; można je zmienić w ustawieniach.
+const FLOW = {
+  kuchnia:  {n:'Kuchnia, mieszkanie z 2 i więcej pokojami głównymi (l/s)', v:14},
+  lazienka: {n:'Łazienka, mieszkanie z 2 i więcej pokojami głównymi (l/s)', v:14},
+  wc:       {n:'Oddzielne WC (l/s)', v:10},
+  pomoc:    {n:'Inne pomieszczenie pomocnicze (l/s)', v:10},
+  jeden:    {n:'Mieszkanie z jednym pomieszczeniem głównym: kuchnia, łazienka, WC, pomocnicze, każde (l/s)', v:10}
+};
+const CATM = {I:{n:'Mnożnik kategorii I', v:1.4}, II:{n:'Mnożnik kategorii II', v:1.0}, III:{n:'Mnożnik kategorii III', v:0.7}};
+const HIGH = {n:'Próg „dużo ponad wymagane" (% wymaganego). Orientacyjny, nie z przepisów.', v:150};
+const DOORMIN = {n:'Min. przekrój otworów w dolnej części drzwi do łazienki i WC (cm²)', v:220};
+const NORMS = {
+  lazienka:    {n:'Łazienka', f:'lazienka'},
+  wc:          {n:'WC', f:'wc'},
+  kuchnia_el:  {n:'Salon z aneksem / kuchnia z kuchenką elektryczną', f:'kuchnia'},
+  kuchnia_gaz: {n:'Kuchnia z kuchenką gazową', f:'kuchnia'},
+  pomoc:       {n:'Inne pomieszczenie pomocnicze (np. garderoba bez okna)', f:'pomoc'},
+  pokoj:       {n:'Pokój (nawiew, wg projektu)', f:null}
+};
+function reqFor(typ){
+  const f = NORMS[typ].f; if (!f) return 0;
+  const ls = document.getElementById('pokoje').value==='1' ? FLOW.jeden.v : FLOW[f].v;
+  const m = CATM[document.getElementById('kat').value].v;
+  return Math.round(ls*m*3.6*10)/10;
+}
+const normsEl = document.getElementById('norms');
+for (const k in FLOW) normsEl.insertAdjacentHTML('beforeend', `<label>${FLOW[k].n}</label><input type="number" step="0.1" value="${FLOW[k].v}" oninput="FLOW['${k}'].v=+this.value;calcAll()">`);
+for (const k in CATM) normsEl.insertAdjacentHTML('beforeend', `<label>${CATM[k].n}</label><input type="number" step="0.1" value="${CATM[k].v}" oninput="CATM['${k}'].v=+this.value;calcAll()">`);
+normsEl.insertAdjacentHTML('beforeend', `<label>${HIGH.n}</label><input type="number" value="${HIGH.v}" oninput="HIGH.v=+this.value;calcAll()">`);
+normsEl.insertAdjacentHTML('beforeend', `<label>${DOORMIN.n}</label><input type="number" value="${DOORMIN.v}" oninput="DOORMIN.v=+this.value;calcAll()">`);
+
+// jednostki -> m/s oraz -> m³/h
+const VU = {ms:['m/s',1], kmh:['km/h',1/3.6], fpm:['ft/min (stopy/min)',0.00508], mph:['mph',0.44704], kn:['węzły',0.514444]};
+const QU = {m3h:['m³/h',1], ls:['l/s',3.6], m3min:['m³/min',60], cfm:['CFM (ft³/min)',1.699011], lmin:['l/min',0.06]};
+const optU = U => Object.entries(U).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+
+const DOORS = ['lazienka','wc','kuchnia_el','kuchnia_gaz','pomoc'];
+
+let id = 0;
+function addRoom(){
+  id++;
+  const opts = Object.entries(NORMS).filter(([k,o])=>!o.hid).map(([k,o])=>`<option value="${k}">${o.n}</option>`).join('');
+  const d = document.createElement('div');
+  d.className='card'; d.id='r'+id;
+  d.innerHTML = `
+  <h2>Pomieszczenie</h2>
+  <label>Rodzaj pomieszczenia</label>
+  <select class="typ" onchange="calcAll()">${opts}</select>
+  <label>Nazwa (opcjonalnie)</label>
+  <input class="nazwa" placeholder="np. łazienka przy sypialni">
+  <div class="row">
+    <div><label>Powierzchnia m²</label><input class="pow" type="number" step="0.1" inputmode="decimal" oninput="calcAll()"></div>
+    <div><label>Wysokość m</label><input class="wys" type="number" step="0.01" value="2.6" inputmode="decimal" oninput="calcAll()"></div>
+  </div>
+  <label>Co pokazuje Twój miernik?</label>
+  <select class="tryb" onchange="calcAll()"><option value="v">Prędkość powietrza (podam wymiary kratki)</option><option value="q">Przepływ (m³/h, l/s itp.)</option></select>
+  <div class="kit" hidden>
+    <div class="chk"><input type="checkbox" class="okz" checked onchange="calcAll()"><span>Okno zewnętrzne w kuchni / aneksie (w pomieszczeniu z kuchenką)</span></div>
+    <div class="chk"><input type="checkbox" class="aneks" onchange="calcAll()"><span>Aneks: kuchnia otwarta na pokój (bez drzwi)</span></div>
+  </div>
+  <details class="projbox" style="margin:12px 0 0"><summary>Mam wymaganą wartość z projektu (opcjonalnie)</summary>
+    <label>Wymagane wg projektu m³/h</label>
+    <input class="proj" type="number" inputmode="decimal" oninput="calcAll()">
+    <div class="note" style="margin-top:6px">Wpisz, jeśli deweloper dał projekt wentylacji z przepływami dla tego pomieszczenia. Ma pierwszeństwo przed wartością z ustawień. Bez tego narzędzie liczy ze zwykłego standardu (kategoria II) i zapisuje to w podsumowaniu.</div>
+  </details>
+  <div class="vmode">
+    <label>Wymiar kratki, otworu lub rury</label>
+    <select class="ksz" onchange="calcAll()"><option value="p">Prostokątny: szerokość × wysokość</option><option value="o">Okrągły lub rura: średnica</option></select>
+    <div class="row">
+      <div><label class="l1">Szer. cm</label><input class="a" type="number" step="0.1" inputmode="decimal" oninput="calcAll()"></div>
+      <div><label class="l2">Wys. cm</label><input class="b" type="number" step="0.1" inputmode="decimal" oninput="calcAll()"></div>
+    </div>
+    <div class="row">
+      <div><label>Odczyty (spacja między punktami)</label><input class="odcz" placeholder="np. 0.8 0.7 0.9" oninput="calcAll()"></div>
+      <div><label>Jednostka odczytu</label><select class="jv" onchange="calcAll()">${optU(VU)}</select></div>
+    </div>
+    <div class="row">
+      <div><label>Współczynnik korekcji</label><input class="wsp" type="number" step="0.05" value="1" inputmode="decimal" oninput="calcAll()"></div>
+      <div></div>
+    </div>
+    <div class="note" style="margin-top:6px">Współczynnik: 1 = bez poprawki. Jeśli masz lejek/kołpak, wpisz wartość z jego instrukcji.</div>
+  </div>
+  <div class="qmode" hidden>
+    <div class="row">
+      <div><label>Odczyty (średnia z kilku pomiarów)</label><input class="qodcz" placeholder="np. 45 48" oninput="calcAll()"></div>
+      <div><label>Jednostka odczytu</label><select class="jq" onchange="calcAll()">${optU(QU)}</select></div>
+    </div>
+  </div>
+  <div class="doorbox">
+    <label>Drzwi do pomieszczenia (dla łazienki i WC to droga, którą powietrze napływa z pokoi)</label>
+    <select class="dr" onchange="calcAll()"><option value="op">brak drzwi (sam otwór)</option><option value="pod" selected>drzwi z podcięciem / kratką</option><option value="bez">drzwi bez podcięcia</option></select>
+    <div class="row drdim">
+      <div><label>Szerokość szczeliny/otworu cm</label><input class="dw" type="number" step="0.1" inputmode="decimal" placeholder="np. 70" oninput="calcAll()"></div>
+      <div><label>Wysokość szczeliny/otworu cm (netto)</label><input class="dh" type="number" step="0.1" inputmode="decimal" placeholder="np. 2.5" oninput="calcAll()"></div>
+    </div>
+  </div>
+  <div class="res"></div>
+  <div class="room-del"><button class="sec" onclick="document.getElementById('r${id}').remove();calcAll()">Usuń</button></div>`;
+  document.getElementById('rooms').appendChild(d);
+  d.querySelectorAll('select').forEach(enhance);
+  d.querySelectorAll('input[type=number]').forEach(i=>i.min=0);
+  calcAll();
+}
+
+function nums(s){return (s||'').replace(/,/g,'.').split(/\s+/).map(parseFloat).filter(x=>!isNaN(x) && x>=0);}
+const avg = r => r.reduce((x,y)=>x+y,0)/r.length;
+const H = (l,Q,req,p) => `<span class="st">${l}</span><span class="vl">${Q.toFixed(0)} <i>m³/h</i></span><span class="rq">wymagane ${req} m³/h · ${(p*100).toFixed(0)}%</span>`;
+
+function calcRoom(el){
+  let neg = false;
+  ['.pow','.wys','.a','.b','.dw','.dh','.proj','.wsp'].forEach(c=>{ const i = el.querySelector(c); if (i && parseFloat(i.value)<0){ i.value=''; neg = true; } });
+  const sys = document.getElementById('sys').value;
+  let typ = el.querySelector('.typ').value;
+  const po = el.querySelector('.typ option[value="pokoj"]');
+  po.hidden = po.disabled = sys!=='r';
+  if (sys!=='r' && typ==='pokoj'){ el.querySelector('.typ').value='lazienka'; typ='lazienka'; }
+
+  const tr = el.querySelector('.tryb').value;
+  el.querySelector('.vmode').hidden = tr!=='v';
+  el.querySelector('.qmode').hidden = tr!=='q';
+  const o = el.querySelector('.ksz').value==='o';
+  el.querySelector('.l1').textContent = o?'Średnica cm (wewnętrzna)':'Szer. cm';
+  el.querySelector('.b').parentElement.style.visibility = o?'hidden':'visible';
+
+  const kitchen = typ.startsWith('kuchnia');
+  el.querySelector('.kit').hidden = !kitchen;
+  const anx = kitchen && el.querySelector('.aneks').checked;
+  const okno = !kitchen || el.querySelector('.okz').checked;
+  const isPokoj = typ==='pokoj';
+  el.querySelector('.doorbox').hidden = isPokoj;
+  el.querySelector('.dr').disabled = anx;
+  const dv = el.querySelector('.dr').value;
+  el.querySelector('.drdim').hidden = !(dv==='pod' && !anx);
+  document.getElementById('nwgbox').hidden = (sys==='r');
+
+  // wymagana wartość
+  const pj = parseFloat(el.querySelector('.proj').value);
+  const base = reqFor(typ);
+  const req = pj>0 ? pj : base;
+  const src = pj>0 ? 'projektu' : `zestawienia PN-EN 16798-1 (kat. ${document.getElementById('kat').value})`;
+
+  // odczyt
+  let Q = null, det = '', lowv = false;
+  if (tr==='v'){
+    const r = nums(el.querySelector('.odcz').value);
+    const a = parseFloat(el.querySelector('.a').value), b = parseFloat(el.querySelector('.b').value);
+    const k = parseFloat(el.querySelector('.wsp').value)||1;
+    const ju = el.querySelector('.jv').value;
+    if (r.length && a && (o || b)){
+      const area = o ? Math.PI*Math.pow(a/200,2) : (a/100)*(b/100);
+      const vms = avg(r)*VU[ju][1];
+      Q = vms*area*3600*k;
+      lowv = vms<0.5;
+      det = `v śr. ${avg(r).toFixed(2)} ${VU[ju][0]} = ${vms.toFixed(2)} m/s × ${(area*10000).toFixed(0)} cm² × ${k}`;
+    }
+  } else {
+    const r = nums(el.querySelector('.qodcz').value);
+    const ju = el.querySelector('.jq').value;
+    if (r.length){ Q = avg(r)*QU[ju][1]; det = `średnia ${avg(r).toFixed(1)} ${QU[ju][0]} z ${r.length} odczytów = ${Q.toFixed(1)} m³/h`; }
+  }
+
+  const prog = (parseFloat(document.getElementById('prog').value)||80)/100;
+  const res = el.querySelector('.res');
+  const notes = [];
+  if (neg) notes.push('wartość ujemna jest niemożliwa, pole zostało wyczyszczone');
+  if (!isPokoj && !anx && dv==='bez') notes.push('drzwi bez podcięcia/kratki: brak drogi nawiewu do pomieszczenia');
+  if (!isPokoj && !anx && dv==='pod' && (typ==='lazienka'||typ==='wc')){
+    const w = parseFloat(el.querySelector('.dw').value), h = parseFloat(el.querySelector('.dh').value);
+    if (w>0 && h>0){
+      const A = w*h;
+      if (A<DOORMIN.v) notes.push(`przekrój otworów w dolnej części drzwi ${A.toFixed(0)} cm² < ${DOORMIN.v} cm² (WT 2022 §79 ust. 1; w nowych WT §74, sprawdź treść)`);
+    }
+  }
+  if (lowv) notes.push('średnia prędkość poniżej 0,5 m/s: blisko dolnego zakresu wiatraczka, wynik niepewny. Dym lub kartka potwierdzą tylko kierunek ciągu, a nie wydajność; do oceny potrzebny jest przepływomierz z kapturem');
+  if (sys!=='r' && !isPokoj && !document.getElementById('nwg').checked) notes.push('BRAK nawiewu w mieszkaniu (nawiewniki w pokojach/salonie lub rozszczelnione okna)');
+  const pow = parseFloat(el.querySelector('.pow').value), wys = parseFloat(el.querySelector('.wys').value);
+  if (typ==='kuchnia_gaz'){
+    if (!okno){
+      if (sys==='g'||sys==='h') notes.push('kuchnia z kuchenką gazową BEZ okna zewnętrznego: wg WT 2022 §93 ust. 2 (mieszkanie jednopokojowe) obowiązkowo mechaniczna wentylacja wywiewna, a wybrany system jest grawitacyjny/hybrydowy. Sprawdź projekt, bo WT §150 ust. 9 zabrania takiej wentylacji przy urządzeniu gazowym z grawitacyjnym spalinowaniem');
+    }
+    {
+      if (anx) notes.push('aneks z kuchenką gazową: WT §93 ust. 3 dopuszcza aneks połączony z pokojem w mieszkaniu jednopokojowym tylko z kuchnią elektryczną, a §170 ust. 2 ogranicza urządzenia gazowe w pomieszczeniach mieszkalnych. Sprawdź projekt');
+      else if (pow && wys && pow*wys<8) notes.push(`kubatura ${(pow*wys).toFixed(1)} m³ < 8 m³ (WT §172 ust. 3 pkt 1, urządzenie gazowe pobierające powietrze z pomieszczenia; przy zamkniętej komorze spalania min. 6,5 m³)`);
+      if (wys && wys<2.2) notes.push(`wysokość ${wys} m < 2,2 m (WT §172 ust. 4, pomieszczenie z urządzeniem gazowym)`);
+    }
+  }
+
+  let cls, head;
+  if (!req){ cls=''; head = Q===null ? 'Wpisz wartość z projektu i odczyt.' : `Zmierzono ${Q.toFixed(0)} m³/h. Wpisz wartość z projektu, żeby ocenić.`; }
+  else if (Q===null){ cls=''; head=`Wymagane: ${req} m³/h. Wpisz odczyt.`; }
+  else {
+    const p = Q/req;
+    if (p>=1){cls='ok'; head=H('OK',Q,req,p); if (p*100>HIGH.v) notes.push(`wywiew ${(p*100).toFixed(0)}% wymaganego: dużo ponad wymagane. Może to oznaczać nadmierny ciąg (przeciągi, straty ciepła), złą regulację albo zawyżony pomiar (np. wiatr, otwarte okno). Przy wentylacji mechanicznej sprawdź regulację, a przy urządzeniu gazowym w mieszkaniu zwróć uwagę na podciśnienie i możliwość cofania spalin`); }
+    else if (p>=prog){cls='warn'; head=H('Poniżej, ale blisko',Q,req,p);}
+    else {cls='bad'; head=H('Za mało',Q,req,p);}
+    if (cls==='ok' && notes.length){ cls='warn'; head=H('OK, z uwagami',Q,req,p); }
+  }
+
+  const recs = [];
+  const tz = parseFloat(document.getElementById('tzew').value);
+  if (Q!==null && req){
+    const p = Q/req;
+    if (p<0.5) recs.push('Bardzo mały ciąg: najpewniej kanał zatkany lub zablokowany (gruz, zaprawa, folia, zaślepka). Sprawdź drożność latarką/lusterkiem lub próbą dymną (kartka i dym potwierdzają tylko ciąg, nie wydajność). Zgłoś deweloperowi do udrożnienia i ponownego pomiaru.');
+    else if (p<1) recs.push('Za mały wywiew: sprawdź, czy kratka nie jest zasłonięta lub zabudowana, czy kanał jest drożny i czy jest nawiew (nawiewniki, rozszczelnione okno, przekrój szczeliny w drzwiach). Po usunięciu przyczyn powtórz pomiar.');
+    if (p<1) recs.push('Wpisz w protokole jako usterkę z wynikiem pomiaru i warunkami (temp. zewn., okna, drzwi). Można żądać usunięcia i ponownego pomiaru, a przy sporze zlecić opinię kominiarską.');
+    if (p>=1 && cls!=='warn') recs.push('Wynik prawidłowy: zapisz w protokole warunki pomiaru (temp. zewn., okna zamknięte, nawiewniki otwarte).');
+  }
+  if ((sys==='g'||sys==='h') && !isNaN(tz) && tz>=12) recs.push('Temp. zewn. 12°C lub więcej: ciąg grawitacyjny jest słaby, wynik orientacyjny. Zapisz to w protokole, a przy złym wyniku zaproponuj pomiar powtórny w chłodniejszy dzień.');
+  if (notes.some(n=>n.startsWith('BRAK nawiewu'))) recs.push('Brak nawiewu: zapisz jako uwagę. Wg WT §150 ust. 2 powietrze ma płynąć z pokoi do kuchni i pomieszczeń sanitarnych. Łazienka i WC bez okna dostają powietrze z pokoi przez drzwi, więc bez nawiewu w pokojach wywiew w łazience nie zadziała. Wg normy dopływ powietrza do pokoi i kuchni z oknem ma zapewniać nawiewnik (całkowicie otwarty, przy 10 Pa: 20–50 m³/h w wentylacji grawitacyjnej, 15–30 m³/h w mechanicznej wywiewnej) albo okno spełniające warunki normy. Zalecenie: nawiewniki okienne, najlepiej higrosterowane.');
+  if (notes.some(n=>n.startsWith('drzwi bez podcięcia'))) recs.push('Drzwi bez podcięcia: WT 2022 §79 ust. 1 wymagał w dolnej części drzwi do łazienki i WC otworów o łącznym przekroju co najmniej 220 cm²; według zestawienia nowe WT (§74) wymagają otworów zapewniających dopływ powietrza. Sprawdź treść przepisu dla tej inwestycji. Przykład: drzwi 80 cm × szczelina 2,8 cm to 224 cm².');
+  if (sys==='m'||sys==='r') recs.push('Wentylacja mechaniczna: zapisz bieg pracy centrali/wentylatora w chwili pomiaru. Na zaworach i anemostatach mierz lejkiem albo według instrukcji producenta zaworu (tam jest współczynnik k), bo sam wiatraczek przy zaworze daje mało dokładny wynik.');
+  if (sys==='m') recs.push('Uwaga: WT (tekst z 2022 r., §150 ust. 9) zabrania mechanicznej wentylacji wyciągowej w pomieszczeniu z paleniskiem lub urządzeniem gazowym, które pobiera stamtąd powietrze i ma grawitacyjne odprowadzenie spalin (zrównoważona nawiewno-wywiewna lub nadciśnieniowa jest dopuszczona, ust. 10). Sprawdź, czy takie urządzenie tu jest.');
+  if (sys==='r') recs.push('Rekuperacja: porównaj wyniki z projektem i poproś wykonawcę o protokół uruchomienia i regulacji instalacji. Sprawdź bilans nawiewu i wywiewu (pod pomieszczeniami).');
+  if (sys==='h') recs.push('Wentylacja hybrydowa: zapisz w protokole, czy wentylator w nasadce pracował podczas pomiaru.');
+  if (kitchen) recs.push('Uwaga dla właściciela: okapu z wyciągiem nie podłączać do kanału wentylacji grawitacyjnej. Zalecany okap z pochłaniaczem (obieg zamknięty).');
+  if (typ==='kuchnia_gaz') recs.push('Kuchnia gazowa: sprawdź też odrębnie przewód spalinowy/odbiór instalacji gazowej, jeśli jest w zakresie odbioru. Norma zaleca też urządzenia umożliwiające okresowe zwiększenie strumienia do co najmniej 120 m³/h.');
+
+  const wasOpen = !!(res.querySelector('details') && res.querySelector('details').open);
+  res.className='res '+cls;
+  res.innerHTML = head + (det?`<small class="det">${det}</small>`:'') + (notes.length?`<small>⚠ ${notes.join('<br>⚠ ')}</small>`:'') + (recs.length?`<details><summary>Zalecenia (${recs.length})</summary><small>• ${recs.join('<br>• ')}</small></details>`:'');
+  if (wasOpen && res.querySelector('details')) res.querySelector('details').open = true;
+  return {nazwa: el.querySelector('.nazwa').value || NORMS[typ].n, typ:NORMS[typ].n, typKey:typ, req, src, Q, cls, notes, recs};
+}
+function calcAll(){
+  const t = parseFloat(document.getElementById('tzew').value);
+  const n = document.getElementById('tnote');
+  const sys = document.getElementById('sys').value;
+  n.hidden = !((sys==='g' || sys==='h') && !isNaN(t) && t>=12);
+  n.style.color = 'var(--bad)';
+  const rs = [...document.querySelectorAll('#rooms .card')].map(calcRoom);
+  const b = document.getElementById('bilans');
+  let nw=0, wy=0, wyReq=0, nwy=0;
+  rs.forEach(r=>{ if (r.Q===null) return; if (r.typKey==='pokoj') nw+=r.Q; else { wy+=r.Q; nwy++; if (r.req) wyReq+=r.req; } });
+  if (sys==='r'){
+    b.hidden = !(nw||wy);
+    let tx = `Bilans: nawiew ${nw.toFixed(0)} m³/h, wywiew ${wy.toFixed(0)} m³/h`;
+    if (nw && wy){
+      const d = Math.abs(nw-wy)/Math.max(nw,wy)*100;
+      tx += ` (różnica ${d.toFixed(0)}%${d>10?', sprawdź z projektem i regulacją; próg 10% jest orientacyjny':''})`;
+    }
+    b.textContent = tx;
+  } else {
+    b.hidden = !nwy;
+    b.textContent = `Suma wywiewu: ${wy.toFixed(0)} m³/h` + (wyReq ? ` (suma wymaganych dla zmierzonych pomieszczeń: ${wyReq} m³/h)` : '');
+  }
+  refreshDD();
+  return rs;
+}
+document.getElementById('tzew').addEventListener('input',calcAll);
+document.getElementById('prog').addEventListener('input',calcAll);
+
+function makeReport(){
+  const rs = calcAll();
+  const t = document.getElementById('tzew').value;
+  const lab = {ok:'OK',bad:'NIEZGODNE (poniżej wymaganego)','':'brak oceny'};
+  const lb = r => r.cls==='warn' ? ((r.Q!==null && r.req && r.Q>=r.req) ? 'OK, z uwagami' : 'poniżej wymaganego, ale blisko') : lab[r.cls];
+  const sel = document.getElementById('sys');
+  let s = `Pomiar wentylacji (${sel.options[sel.selectedIndex].text}) – ${document.getElementById('adres').value||'lokal'}\n`;
+  s += `Temp. zewn.: ${t||'nie podano'}°C\nPodstawa wymagań: nowe WT od 1.12.2026 (PN-EN 16798-1), kategoria ${document.getElementById('kat').value}, mieszkanie z ${document.getElementById('pokoje').value==='1'?'jednym pomieszczeniem głównym':'2 i więcej pokojami głównymi'}; wartości wg zestawienia, niezweryfikowane w tekście przepisów, chyba że podano „wg projektu"\n\n`;
+  rs.forEach(r=>{
+    s += `• ${r.nazwa}: ${r.Q===null?'brak pomiaru':r.Q.toFixed(0)+' m³/h'} (wymagane ${r.req} m³/h wg ${r.src}) – ${lb(r)}\n`;
+    r.notes.forEach(n=>s+=`   uwaga: ${n}\n`);
+    r.recs.forEach(x=>s+=`   zalecenie: ${x}\n`);
+  });
+  const bl = document.getElementById('bilans');
+  if (!bl.hidden) s += '\n' + bl.textContent + '\n';
+  s += '\nDokumenty do uzyskania od dewelopera: projekt instalacji wentylacyjnej z zestawieniem projektowanych przepływów, protokół pomiarów i regulacji wentylacji, dokumentacja powykonawcza (jeśli wprowadzano zmiany).\nUwaga: pomiar anemometrem jest orientacyjny. Niepewność pomiaru to nie to samo co dopuszczalne odchylenie od projektu; tolerancję odbiorową ustala się wg dokumentacji i warunków odbioru.\n';
+  const p = document.getElementById('report'); p.textContent=s; p.hidden=false;
+  document.getElementById('copy').hidden=false;
+}
+
+// własne listy rozwijane (zamiast systemowych)
+function closeDD(){ document.querySelectorAll('.dd.open').forEach(w=>{w.classList.remove('open');w.querySelector('.dd-list').hidden=true;}); }
+function refreshDD(){
+  document.querySelectorAll('select[data-dd]').forEach(sel=>{
+    const w = sel.parentElement, b = w.querySelector('.dd-btn');
+    const o = sel.options[sel.selectedIndex];
+    b.firstChild.textContent = o ? o.text : '';
+    b.disabled = sel.disabled;
+  });
+}
+function enhance(sel){
+  if (sel.dataset.dd) return;
+  sel.dataset.dd = '1';
+  const w = document.createElement('div'); w.className = 'dd';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'dd-btn'; b.appendChild(document.createElement('span'));
+  const l = document.createElement('div'); l.className = 'dd-list'; l.hidden = true; l.setAttribute('role','listbox');
+  sel.parentNode.insertBefore(w, sel);
+  w.append(b, l, sel);
+  sel.hidden = true;
+  b.addEventListener('click', ()=>{
+    const was = w.classList.contains('open');
+    closeDD();
+    if (was) return;
+    l.innerHTML = '';
+    [...sel.options].forEach(o=>{
+      if (o.hidden) return;
+      const it = document.createElement('div');
+      it.className = 'dd-opt' + (o.value===sel.value?' sel':'') + (o.disabled?' off':'');
+      it.setAttribute('role','option');
+      it.textContent = o.text;
+      it.addEventListener('click', e=>{
+        e.stopPropagation();
+        if (o.disabled) return;
+        sel.value = o.value;
+        sel.dispatchEvent(new Event('change',{bubbles:true}));
+        closeDD(); refreshDD();
+      });
+      l.appendChild(it);
+    });
+    w.classList.add('open'); l.hidden = false;
+    const sl = l.querySelector('.sel'); if (sl) l.scrollTop = Math.max(0, sl.offsetTop - 40);
+  });
+  b.addEventListener('keydown', e=>{ if (e.key==='Escape') closeDD(); });
+  refreshDD();
+}
+document.addEventListener('click', e=>{ if (!e.target.closest('.dd')) closeDD(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeDD(); });
+document.addEventListener('keydown', e=>{ const t=e.target; if (t.matches && t.matches('input[type=number]') && t.id!=='tzew' && (e.key==='-'||e.key==='e'||e.key==='E')) e.preventDefault(); });
+document.querySelectorAll('body > .card select').forEach(enhance);
+addRoom();
+</script>
+</body>
+</html>
