@@ -67,6 +67,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--ln);borde
 .dd-opt.sel{font-weight:600}
 .dd-opt.sel::after{content:"";flex:none;width:5px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-2px)}
 .dd-opt.off{opacity:.4;cursor:default}
+.tz{display:flex;gap:8px}.tz input{flex:1;min-width:0}.pm{min-height:46px;padding:0 16px;font-size:16px;letter-spacing:0}
 .room-del{margin-top:18px}
 .room-del button{min-height:40px;padding:0 18px}
 </style>
@@ -78,7 +79,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--ln);borde
   <h2>Dane lokalu</h2>
   <div class="row">
     <div><label>Adres / lokal</label><input id="adres" placeholder="np. Łódź, ul. X, m. 12"></div>
-    <div><label>Temp. zewnętrzna °C</label><input id="tzew" type="number" step="0.5" inputmode="decimal"></div>
+    <div><label>Temp. zewnętrzna °C</label><div class="tz"><input id="tzew" type="text" autocomplete="off" placeholder="np. 5 lub -3"><button type="button" class="sec pm" onclick="flipSign()" aria-label="Zmień znak">±</button></div></div>
   </div>
   <label>System wentylacji</label>
   <select id="sys" autocomplete="off" onchange="calcAll()"><option value="g">grawitacyjna</option><option value="h">hybrydowa</option><option value="m">mechaniczna wywiewna</option><option value="r">rekuperacja (nawiewno-wywiewna)</option></select>
@@ -110,11 +111,13 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--ln);borde
     <select id="kat" autocomplete="off" onchange="calcAll()"><option value="II">II: zwykły standard (×1,0)</option><option value="I">I: wyższy standard (×1,4)</option><option value="III">III: niższy standard (×0,7)</option></select>
     <div id="norms"></div>
     <label>Próg „blisko wymaganego" (% wymaganego). To tylko wskazówka na ekranie, a nie tolerancja odbiorowa.</label>
-    <input id="prog" type="number" value="80">
+    <input id="prog" type="text" inputmode="decimal" data-pos value="80">
   </div>
 </details>
 
 <script>
+const pf = v => Number.parseFloat(String(v).replace(',', '.'));
+function flipSign(){ const i=document.getElementById('tzew'); const v=i.value.trim(); i.value = !v ? '-' : (v.startsWith('-') ? v.slice(1) : '-'+v); calcAll(); i.focus(); }
 // Nowe WT od 1.12.2026 odsyłają do PN-EN 16798-1 (wartości projektowe wywiewu, l/s). Poniższe liczby pochodzą z zestawienia, nie z odczytanego tekstu; można je zmienić w ustawieniach.
 const FLOW = {
   kuchnia:  {n:'Kuchnia, mieszkanie z 2 i więcej pokojami głównymi (l/s)', v:14},
@@ -141,10 +144,10 @@ function reqFor(typ){
   return Math.round(ls*m*3.6*10)/10;
 }
 const normsEl = document.getElementById('norms');
-for (const k in FLOW) normsEl.insertAdjacentHTML('beforeend', `<label>${FLOW[k].n}</label><input type="number" step="0.1" value="${FLOW[k].v}" oninput="FLOW['${k}'].v=+this.value;calcAll()">`);
-for (const k in CATM) normsEl.insertAdjacentHTML('beforeend', `<label>${CATM[k].n}</label><input type="number" step="0.1" value="${CATM[k].v}" oninput="CATM['${k}'].v=+this.value;calcAll()">`);
-normsEl.insertAdjacentHTML('beforeend', `<label>${HIGH.n}</label><input type="number" value="${HIGH.v}" oninput="HIGH.v=+this.value;calcAll()">`);
-normsEl.insertAdjacentHTML('beforeend', `<label>${DOORMIN.n}</label><input type="number" value="${DOORMIN.v}" oninput="DOORMIN.v=+this.value;calcAll()">`);
+for (const k in FLOW) normsEl.insertAdjacentHTML('beforeend', `<label>${FLOW[k].n}</label><input type="text" inputmode="decimal" data-pos value="${FLOW[k].v}" oninput="FLOW['${k}'].v=pf(this.value)||0;calcAll()">`);
+for (const k in CATM) normsEl.insertAdjacentHTML('beforeend', `<label>${CATM[k].n}</label><input type="text" inputmode="decimal" data-pos value="${CATM[k].v}" oninput="CATM['${k}'].v=pf(this.value)||0;calcAll()">`);
+normsEl.insertAdjacentHTML('beforeend', `<label>${HIGH.n}</label><input type="text" inputmode="decimal" data-pos value="${HIGH.v}" oninput="HIGH.v=pf(this.value)||0;calcAll()">`);
+normsEl.insertAdjacentHTML('beforeend', `<label>${DOORMIN.n}</label><input type="text" inputmode="decimal" data-pos value="${DOORMIN.v}" oninput="DOORMIN.v=pf(this.value)||0;calcAll()">`);
 
 // jednostki -> m/s oraz -> m³/h
 const VU = {ms:['m/s',1], kmh:['km/h',1/3.6], fpm:['ft/min (stopy/min)',0.00508], mph:['mph',0.44704], kn:['węzły',0.514444]};
@@ -166,8 +169,8 @@ function addRoom(){
   <label>Nazwa (opcjonalnie)</label>
   <input class="nazwa" placeholder="np. łazienka przy sypialni">
   <div class="row">
-    <div><label>Powierzchnia m²</label><input class="pow" type="number" step="0.1" inputmode="decimal" oninput="calcAll()"></div>
-    <div><label>Wysokość m</label><input class="wys" type="number" step="0.01" value="2.6" inputmode="decimal" oninput="calcAll()"></div>
+    <div><label>Powierzchnia m²</label><input class="pow" type="text" inputmode="decimal" data-pos oninput="calcAll()"></div>
+    <div><label>Wysokość m</label><input class="wys" type="text" inputmode="decimal" data-pos value="2.6" inputmode="decimal" oninput="calcAll()"></div>
   </div>
   <label>Co pokazuje Twój miernik?</label>
   <select class="tryb" onchange="calcAll()"><option value="v">Prędkość powietrza (podam wymiary kratki)</option><option value="q">Przepływ (m³/h, l/s itp.)</option></select>
@@ -177,22 +180,22 @@ function addRoom(){
   </div>
   <details class="projbox" style="margin:12px 0 0"><summary>Mam wymaganą wartość z projektu (opcjonalnie)</summary>
     <label>Wymagane wg projektu m³/h</label>
-    <input class="proj" type="number" inputmode="decimal" oninput="calcAll()">
+    <input class="proj" type="text" inputmode="decimal" data-pos oninput="calcAll()">
     <div class="note" style="margin-top:6px">Wpisz, jeśli deweloper dał projekt wentylacji z przepływami dla tego pomieszczenia. Ma pierwszeństwo przed wartością z ustawień. Bez tego narzędzie liczy ze zwykłego standardu (kategoria II) i zapisuje to w podsumowaniu.</div>
   </details>
   <div class="vmode">
     <label>Wymiar kratki, otworu lub rury</label>
     <select class="ksz" onchange="calcAll()"><option value="p">Prostokątny: szerokość × wysokość</option><option value="o">Okrągły lub rura: średnica</option></select>
     <div class="row">
-      <div><label class="l1">Szer. cm</label><input class="a" type="number" step="0.1" inputmode="decimal" oninput="calcAll()"></div>
-      <div><label class="l2">Wys. cm</label><input class="b" type="number" step="0.1" inputmode="decimal" oninput="calcAll()"></div>
+      <div><label class="l1">Szer. cm</label><input class="a" type="text" inputmode="decimal" data-pos oninput="calcAll()"></div>
+      <div><label class="l2">Wys. cm</label><input class="b" type="text" inputmode="decimal" data-pos oninput="calcAll()"></div>
     </div>
     <div class="row">
       <div><label>Odczyty (spacja między punktami)</label><input class="odcz" placeholder="np. 0.8 0.7 0.9" oninput="calcAll()"></div>
       <div><label>Jednostka odczytu</label><select class="jv" onchange="calcAll()">${optU(VU)}</select></div>
     </div>
     <div class="row">
-      <div><label>Współczynnik korekcji</label><input class="wsp" type="number" step="0.05" value="1" inputmode="decimal" oninput="calcAll()"></div>
+      <div><label>Współczynnik korekcji</label><input class="wsp" type="text" inputmode="decimal" data-pos value="1" inputmode="decimal" oninput="calcAll()"></div>
       <div></div>
     </div>
     <div class="note" style="margin-top:6px">Współczynnik: 1 = bez poprawki. Jeśli masz lejek/kołpak, wpisz wartość z jego instrukcji.</div>
@@ -207,15 +210,14 @@ function addRoom(){
     <label>Drzwi do pomieszczenia (dla łazienki i WC to droga, którą powietrze napływa z pokoi)</label>
     <select class="dr" onchange="calcAll()"><option value="op">brak drzwi (sam otwór)</option><option value="pod" selected>drzwi z podcięciem / kratką</option><option value="bez">drzwi bez podcięcia</option></select>
     <div class="row drdim">
-      <div><label>Szerokość szczeliny/otworu cm</label><input class="dw" type="number" step="0.1" inputmode="decimal" placeholder="np. 70" oninput="calcAll()"></div>
-      <div><label>Wysokość szczeliny/otworu cm (netto)</label><input class="dh" type="number" step="0.1" inputmode="decimal" placeholder="np. 2.5" oninput="calcAll()"></div>
+      <div><label>Szerokość szczeliny/otworu cm</label><input class="dw" type="text" inputmode="decimal" data-pos placeholder="np. 70" oninput="calcAll()"></div>
+      <div><label>Wysokość szczeliny/otworu cm (netto)</label><input class="dh" type="text" inputmode="decimal" data-pos placeholder="np. 2.5" oninput="calcAll()"></div>
     </div>
   </div>
   <div class="res"></div>
   <div class="room-del"><button class="sec" onclick="document.getElementById('r${id}').remove();calcAll()">Usuń</button></div>`;
   document.getElementById('rooms').appendChild(d);
   d.querySelectorAll('select').forEach(enhance);
-  d.querySelectorAll('input[type=number]').forEach(i=>i.min=0);
   calcAll();
 }
 
@@ -225,7 +227,7 @@ const H = (l,Q,req,p) => `<span class="st">${l}</span><span class="vl">${Q.toFix
 
 function calcRoom(el){
   let neg = false;
-  ['.pow','.wys','.a','.b','.dw','.dh','.proj','.wsp'].forEach(c=>{ const i = el.querySelector(c); if (i && parseFloat(i.value)<0){ i.value=''; neg = true; } });
+  ['.pow','.wys','.a','.b','.dw','.dh','.proj','.wsp'].forEach(c=>{ const i = el.querySelector(c); if (i && pf(i.value)<0){ i.value=''; neg = true; } });
   const sys = document.getElementById('sys').value;
   let typ = el.querySelector('.typ').value;
   const po = el.querySelector('.typ option[value="pokoj"]');
@@ -251,7 +253,7 @@ function calcRoom(el){
   document.getElementById('nwgbox').hidden = (sys==='r');
 
   // wymagana wartość
-  const pj = parseFloat(el.querySelector('.proj').value);
+  const pj = pf(el.querySelector('.proj').value);
   const base = reqFor(typ);
   const req = pj>0 ? pj : base;
   const src = pj>0 ? 'projektu' : `zestawienia PN-EN 16798-1 (kat. ${document.getElementById('kat').value})`;
@@ -260,8 +262,8 @@ function calcRoom(el){
   let Q = null, det = '', lowv = false;
   if (tr==='v'){
     const r = nums(el.querySelector('.odcz').value);
-    const a = parseFloat(el.querySelector('.a').value), b = parseFloat(el.querySelector('.b').value);
-    const k = parseFloat(el.querySelector('.wsp').value)||1;
+    const a = pf(el.querySelector('.a').value), b = pf(el.querySelector('.b').value);
+    const k = pf(el.querySelector('.wsp').value)||1;
     const ju = el.querySelector('.jv').value;
     if (r.length && a && (o || b)){
       const area = o ? Math.PI*Math.pow(a/200,2) : (a/100)*(b/100);
@@ -276,13 +278,13 @@ function calcRoom(el){
     if (r.length){ Q = avg(r)*QU[ju][1]; det = `średnia ${avg(r).toFixed(1)} ${QU[ju][0]} z ${r.length} odczytów = ${Q.toFixed(1)} m³/h`; }
   }
 
-  const prog = (parseFloat(document.getElementById('prog').value)||80)/100;
+  const prog = (pf(document.getElementById('prog').value)||80)/100;
   const res = el.querySelector('.res');
   const notes = [];
   if (neg) notes.push('wartość ujemna jest niemożliwa, pole zostało wyczyszczone');
   if (!isPokoj && !anx && dv==='bez') notes.push('drzwi bez podcięcia/kratki: brak drogi nawiewu do pomieszczenia');
   if (!isPokoj && !anx && dv==='pod' && (typ==='lazienka'||typ==='wc')){
-    const w = parseFloat(el.querySelector('.dw').value), h = parseFloat(el.querySelector('.dh').value);
+    const w = pf(el.querySelector('.dw').value), h = pf(el.querySelector('.dh').value);
     if (w>0 && h>0){
       const A = w*h;
       if (A<DOORMIN.v) notes.push(`przekrój otworów w dolnej części drzwi ${A.toFixed(0)} cm² < ${DOORMIN.v} cm² (WT 2022 §79 ust. 1; w nowych WT §74, sprawdź treść)`);
@@ -290,7 +292,7 @@ function calcRoom(el){
   }
   if (lowv) notes.push('średnia prędkość poniżej 0,5 m/s: blisko dolnego zakresu wiatraczka, wynik niepewny. Dym lub kartka potwierdzą tylko kierunek ciągu, a nie wydajność; do oceny potrzebny jest przepływomierz z kapturem');
   if (sys!=='r' && !isPokoj && !document.getElementById('nwg').checked) notes.push('BRAK nawiewu w mieszkaniu (nawiewniki w pokojach/salonie lub rozszczelnione okna)');
-  const pow = parseFloat(el.querySelector('.pow').value), wys = parseFloat(el.querySelector('.wys').value);
+  const pow = pf(el.querySelector('.pow').value), wys = pf(el.querySelector('.wys').value);
   if (typ==='kuchnia_gaz'){
     if (!okno){
       if (sys==='g'||sys==='h') notes.push('kuchnia z kuchenką gazową BEZ okna zewnętrznego: wg WT 2022 §93 ust. 2 (mieszkanie jednopokojowe) obowiązkowo mechaniczna wentylacja wywiewna, a wybrany system jest grawitacyjny/hybrydowy. Sprawdź projekt, bo WT §150 ust. 9 zabrania takiej wentylacji przy urządzeniu gazowym z grawitacyjnym spalinowaniem');
@@ -314,7 +316,7 @@ function calcRoom(el){
   }
 
   const recs = [];
-  const tz = parseFloat(document.getElementById('tzew').value);
+  const tz = pf(document.getElementById('tzew').value);
   if (Q!==null && req){
     const p = Q/req;
     if (p<0.5) recs.push('Bardzo mały ciąg: najpewniej kanał zatkany lub zablokowany (gruz, zaprawa, folia, zaślepka). Sprawdź drożność latarką/lusterkiem lub próbą dymną (kartka i dym potwierdzają tylko ciąg, nie wydajność). Zgłoś deweloperowi do udrożnienia i ponownego pomiaru.');
@@ -339,7 +341,7 @@ function calcRoom(el){
   return {nazwa: el.querySelector('.nazwa').value || NORMS[typ].n, typ:NORMS[typ].n, typKey:typ, req, src, Q, cls, notes, recs};
 }
 function calcAll(){
-  const t = parseFloat(document.getElementById('tzew').value);
+  const t = pf(document.getElementById('tzew').value);
   const n = document.getElementById('tnote');
   const sys = document.getElementById('sys').value;
   n.hidden = !((sys==='g' || sys==='h') && !isNaN(t) && t>=12);
@@ -433,7 +435,7 @@ function enhance(sel){
 }
 document.addEventListener('click', e=>{ if (!e.target.closest('.dd')) closeDD(); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeDD(); });
-document.addEventListener('keydown', e=>{ const t=e.target; if (t.matches && t.matches('input[type=number]') && t.id!=='tzew' && (e.key==='-'||e.key==='e'||e.key==='E')) e.preventDefault(); });
+document.addEventListener('keydown', e=>{ const t=e.target; if (t.matches && t.matches('input[data-pos]') && (e.key==='-')) e.preventDefault(); });
 document.querySelectorAll('body > .card select').forEach(enhance);
 addRoom();
 </script>
